@@ -135,6 +135,7 @@ function navigation(){
   byId("brand").alt=tx("奪寶魔堡","夺宝魔堡","Treasure Castle");
   document.title=tx("奪寶魔堡｜圖鑑與機制手冊","夺宝魔堡｜图鉴与机制手册","Treasure Castle | Codex and Mechanics");
   byId("nav").innerHTML=Object.entries(tabs).map(([k,labels])=>'<button type="button" data-nav="'+k+'" aria-current="'+(area===k)+'">'+labels[lang]+'</button>').join("");
+  byId("nav").insertAdjacentHTML("beforeend", '<a class="pill version" href="'+tx("tower-tw.html","tower.html","tower.html")+'">'+tx("爬塔模式","爬塔模式","Tower mode")+'</a>');
 }
 function detail(e){
   const d=e.record||{}, body=e.tierText?.[tier]?.[lang]||e.details[lang];

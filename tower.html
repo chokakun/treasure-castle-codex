@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="夺宝魔堡爬塔模式 2.1.4 手册。四幕路线、战斗、35 个事件、48 件普通遗物与 72 件先古遗物。">
+<meta name="description" content="夺宝魔堡爬塔模式 2.2.0 手册。四幕路线、追强等级、35 个事件、48 件普通遗物与 72 件先古遗物。">
 <title>爬塔模式｜夺宝魔堡图监</title>
 <style>
 :root{color-scheme:dark;--paper:#f1e4cc;--gold:#efc888;--muted:#bcb4a7;--line:#4a3b30;--panel:#24201e;scroll-padding-top:1.5rem}
@@ -31,25 +31,29 @@ body{background:#10171c}h2{border-bottom:1px solid var(--line);padding-bottom:.4
 <header>
 <div class="top"><a href="./">← 夺宝魔堡图监</a><div><a href="tower.html" lang="zh-Hans">简体中文</a> · <a href="tower-tw.html" lang="zh-Hant">繁體中文</a></div></div>
 <div class="hero"><div>
-<small>电脑与 Android 移植版 2.1.4 · 2026-12-15</small><h1>爬塔模式</h1>
+<small>电脑与 Android 移植版 2.2.0 · 2026-12-16</small><h1>爬塔模式</h1>
 <p>从四张地图挑一张出发。拜访先古之民、沿分岔选路。第三幕过关即可结算，三把钥匙齐全便能挑战寄生巢。</p>
 </div></div>
 <nav class="chapter-links" aria-label="爬塔手册"><a href="#updates">近期更新</a><a href="#route">地图与楼层</a><a href="#rooms">房间与交易</a><a href="#mother">寄生母薯</a><a href="#lookup-panel">查图监</a><a href="#sound">配乐与影片</a></nav>
 </header>
 <main>
 <section id="updates"><h2>近期更新</h2>
-<div class="sheet"><h3>2.1.4 · 商店换货与爬塔续玩</h3><p>买走路线商品後，刷新时可再次点选原格的新商品。修正读取血量时的脚本错误，血量为零也会正确记录。续玩时保留魔堡进度，并减少与其他模组的升级及物品视窗冲突。</p><p>Android 版调整了地图虚线的绘制方式。所有大型模组与手机常用组合一起启用时曾出现启动逾时，真机表现仍待确认。</p></div>
+<div class="sheet"><h3>2.2.0 · 第三幕起的追强等级</h3>
+<p>在地图或战前查看本场等级。最近两场有效战绩都高于目前等级，下一场才会升一级。连续两场低于目前等级会降一级，生存压力过大时也会降级。战斗途中不会突然加强。</p>
+<p>普通战看小怪平均存活时间，精英和 Boss 战看击杀用时占时限的比例。两者只看该场适用的一项，取符合的最高级。</p>
+<ul><li>1 级：少于 3 秒，或用时低于 60%。留意变招和追击。</li><li>2 级：少于 1.5 秒，或用时低于 30%。主敌生命 ×1.4。</li><li>3 级：少于 0.75 秒，或用时低于 12%。主敌生命 ×1.8。</li></ul>
+<p>普通模式和深渊不套用追强。第四幕母薯分裂时，预警期间打掉的生命不会补回，子体也不会再次套用倍率。</p></div>
 <div class="sheet"><h3>2.1.3 · 电脑与手机共用安装包</h3><p>手机可先点选预览，再按确认。电脑保留滑鼠、键盘与手把操作。更新前请备份存档，只保留一份魔堡并启用 Yoko-NewContentLoader。</p></div>
 <div class="summary-grid">
 <div class="sheet"><h3>2.1.2 · 遗物与事件说明</h3><p>繁中、简中和英文同步修订。查找<a href="#ancient_001">预热瓶</a>的增伤时段、<a href="#c06">种薯点名簿</a>的邮包条件，或比较<a href="#e04">地下秤房</a>的押金和回报。</p></div>
-<div class="sheet"><h3>2.1.1 · 战後结算</h3><p>领奖面板消失时，按「继续」即可重开。房间治疗会带进下一战，属性栏的有效生命值会显示侵蚀後的生命上限。</p></div>
+<div class="sheet"><h3>2.1.1 · 战后结算</h3><p>领奖面板消失时，按「继续」即可重开。房间治疗会带进下一战，属性栏的有效生命值会显示侵蚀后的生命上限。</p></div>
 <div class="sheet"><h3>2.1.0 · 第三幕深渊</h3><p>在分岔寻找暗紫色裂口。走进<a href="#abyss">五格支线</a>，连战两名强化菁英，最多可带回两件本局未曾取得的遗物。</p></div>
 </div><p><a href="index.html#logs">完整更新日志</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3843285154">Steam 创意工坊</a></p></section>
 <section id="route"><h2>地图与楼层</h2><div class="sheet">
 <ul>
 <li><strong>开局。</strong>单人选坠毁区、深渊、丛林或夺宝魔堡，在选角页右侧「比赛选项」开启爬塔，与无尽、合作游戏分开。普通怪以所选地图为底表。夺宝魔堡的一般模式仍走自己的古堡路线。</li>
 <li><strong>选路。</strong>前三幕每幕 15 个路线房间，幕末头目另占一站。七栏地图沿相邻栏位往上走，六次种子路径形成分岔与合流。每幕先古节点在最底下，拜访不占楼层。开幕由顶部滑到起点，输入可跳过。</li>
-<li><strong>三把钥匙。</strong>休息站选红钥匙，地图宝箱可放弃候选改拿蓝钥匙。击倒带绿色菱形的强化菁英拿绿钥匙。取得绿钥匙後，剩下的强化菁英房改按普通菁英处理。</li>
+<li><strong>三把钥匙。</strong>休息站选红钥匙，地图宝箱可放弃候选改拿蓝钥匙。击倒带绿色菱形的强化菁英拿绿钥匙。取得绿钥匙后，剩下的强化菁英房改按普通菁英处理。</li>
 <li><strong>第四幕。</strong>第三幕结算前，可用三把钥匙开闸。顺序为休息站、特殊商人、菁英、寄生母薯。途中可查看持有、回原房间继续。</li>
 </ul></div>
 <figure><img loading="lazy" src="tower-media/screen-map.webp" alt="旧纸地图上有分支连线、先古入口和房间图例"><figcaption>较早版本的第一幕地图实拍。可直接选节点，也可查看持有。</figcaption></figure>
@@ -57,25 +61,25 @@ body{background:#10171c}h2{border-bottom:1px solid var(--line);padding-bottom:.4
 <p>第三幕第 6～12 格的分岔可能出现一处暗紫色裂口。你可以沿主线绕过，或进入独立地图。整条支线只算主线一层。</p>
 <p><strong>入口 → 休息站 → 强化菁英 → 特殊商人 → 强化菁英</strong></p>
 <p>两战各 40 秒，敌人移速提高 10%。第一只菁英生命增加 65%，留意正向扫掠。第二只生命增加 95%，改用斜向扫掠。遇到护壳可绕侧面攻击。带有「坚不可摧」的小怪每秒最多损失最大生命值的 40%。</p>
-<p>撑到倒数结束就能前进。每击倒一名指定菁英，立即从共通遗物中随机取得一件本局从未拿过的遗物，曾卖掉或换掉的也会排除。候选用尽时改领 15 金币。第二战结算後回到原入口，沿原有连线继续。</p></div>
+<p>撑到倒数结束就能前进。每击倒一名指定菁英，立即从共通遗物中随机取得一件本局从未拿过的遗物，曾卖掉或换掉的也会排除。候选用尽时改领 15 金币。第二战结算后回到原入口，沿原有连线继续。</p></div>
 <h3>配怪和倒数</h3><div class="sheet">
 <p>新路线的 HUD 按实际走过的房间编号，前三幕头目在第 16、32、48 层，母薯在第 52 层。配怪则使用另一套难度级距。第一幕的普通战与菁英战，出怪底表最多比上一场普通战高两波。加长的路线压缩部分难度级距，前三幕头目仍采第 13、26、39 级，母薯采第 43 级。第 21～30 级用同号无尽波，第 31 级起循环第 11～30 波。第 39 级用第 19 波，第 43 级用无尽第 23 波。出怪时点按房间长度调整，指定菁英和头目另算。</p>
-<p>2.1.0 起的新局缩短了战斗倒数，保留基础出怪量。後期循环仍会提升敌人生命和伤害，怪量按原波次计算。旧局沿用建立时的路线和倒数。</p>
+<p>2.1.0 起的新局缩短了战斗倒数，保留基础出怪量。后期循环仍会提升敌人生命和伤害，怪量按原波次计算。旧局沿用建立时的路线和倒数。</p>
 <div class="table"><table aria-label="各幕战斗倒数"><thead><tr><th scope="col">战斗</th><th scope="col">第一幕</th><th scope="col">第二幕</th><th scope="col">第三幕</th><th scope="col">第四幕</th></tr></thead><tbody>
 <tr><th scope="row">普通战</th><td>35 秒</td><td>35 秒</td><td>40 秒</td><td>—</td></tr>
 <tr><th scope="row">菁英战</th><td>40 秒</td><td>45 秒</td><td>50 秒</td><td>50 秒</td></tr>
 <tr><th scope="row">头目战</th><td>75 秒</td><td>75 秒</td><td>75 秒</td><td>100 秒</td></tr>
 </tbody></table></div>
-<p>菁英和头目战撑到倒数完即可过关。击倒指定目标立即收波并取消後续出怪，菁英击杀有额外材料，前三幕头目击杀可拿红箱。第三幕起，若无待处理的到货或租赁，可选择领取并略过购物。</p>
+<p>菁英和头目战撑到倒数完即可过关。击倒指定目标立即收波并取消后续出怪，菁英击杀有额外材料，前三幕头目击杀可拿红箱。第三幕起，若无待处理的到货或租赁，可选择领取并略过购物。</p>
 </div>
 <h3>六种强化菁英</h3><div class="sheet">
-<p><strong>蜕壳</strong> 半血结盾，猛攻可打断。　<strong>拖根</strong> 身後留刺，避开走过的路。</p>
+<p><strong>蜕壳</strong> 半血结盾，猛攻可打断。　<strong>拖根</strong> 身后留刺，避开走过的路。</p>
 <p><strong>孢子回声</strong> 脚下出现十字，斜向离开。　<strong>掘进</strong> 远离落点，等牠冒头再反打。</p>
 <p><strong>硬皮</strong> 正面减伤，绕背增伤。　<strong>过熟</strong> 失血时落弹，打完往外走。</p>
 </div></section>
 <section id="rooms"><h2>房间、奖励与交易</h2><div class="sheet"><ul>
 <li><strong>材料与金币。</strong>开局有 25 金币。普通战、菁英战的领奖页给 15 金币，每击倒四只小怪加 1，最多加 35。击倒菁英再加 30，击倒有金币奖励的幕末头目以 70 为基础。前三幕每幕最早三场普通战各有材料保底，依序为 65／95／125、95／125／155、125／155／185。事件换汇会同时显示两种余额。</li>
-<li><strong>休息站。</strong>选择升级、强化一件道具或在符合资格时取红钥匙。强化从道具卡上选有数值的词条，只能选 0.5 倍或 1.5 倍的实际结果。确认後加上强化与永恒标记，每件道具只能强化一次。炉门楔让你多做一项，全开火床让你把可用项目各做一遍。</li>
+<li><strong>休息站。</strong>选择升级、强化一件道具或在符合资格时取红钥匙。强化从道具卡上选有数值的词条，只能选 0.5 倍或 1.5 倍的实际结果。确认后加上强化与永恒标记，每件道具只能强化一次。炉门楔让你多做一项，全开火床让你把可用项目各做一遍。</li>
 <li><strong>地图宝箱与红箱。</strong>地图宝箱可在实际候选中选遗物、换蓝钥匙或跳过。前三幕讨伐红箱可开奖，持红箱剪票钳可以先预览整组低阶道具，再决定是否整组带走。</li>
 <li><strong>特殊商人。</strong>遗物、消耗品与服务同页，每笔用金币结算。可在同一站接着买其他货，离场才回地图。消耗品包含一般商店免费刷新三次、下场头目战伤害＋30%、下场击倒菁英加 90 材料。免验章让下次付费返还 30% 金币。</li>
 <li><strong>服务。</strong>寄售按两倍原生回收价换金币。预订武器依阶级付费，下一间一般店保留货位，购买另付。监宝按预览遗物的标价，移除一条负面词条的基础价为 50 金币，失物招领需先登记。滑鼠移到商品或服务上可看效果与价格。</li>
@@ -89,9 +93,9 @@ body{background:#10171c}h2{border-bottom:1px solid var(--line);padding-bottom:.4
 <figure><img loading="lazy" src="tower-media/screen-merchant.webp" alt="特殊商人的货品、价格与服务实拍"><figcaption>特殊商人</figcaption></figure>
 </div></section>
 <section id="mother"><h2>寄生母薯</h2><div class="sheet">
-<p>看到连回母体的粗根，就打亮芽让母薯露核。看到箭头，往亮起的安全区走。第 7 秒预告首次换区，第 10 秒启用。之後每 10 秒换区，提前 3 秒预告，旧安全区在预告期间仍有效。腐败区连续停留每满 1 秒受伤一次。</p>
-<p>母体半血分成两只。两只中型母薯各自到半血时再裂成两只小型。子体继承招式和伤害，各用自己的生命值，共享同一个安全区。最後一只倒下才算讨伐。撑过 100 秒算逃离。第四幕击杀、逃离或阵亡後直接结算。</p>
-</div><details class="sheet"><summary>第三幕头目 · 缎卷典狱</summary><p>新版纸刃连砍三次，每击间隔约 0.92 秒。後两刀各有 0.75 秒地面预警。先离开亮起的刀路，再看下一刀的方向。</p></details></section>
+<p>看到连回母体的粗根，就打亮芽让母薯露核。看到箭头，往亮起的安全区走。第 7 秒预告首次换区，第 10 秒启用。之后每 10 秒换区，提前 3 秒预告，旧安全区在预告期间仍有效。腐败区连续停留每满 1 秒受伤一次。</p>
+<p>母体半血分成两只。两只中型母薯各自到半血时再裂成两只小型。子体继承招式和伤害，各用自己的生命值，共享同一个安全区。最后一只倒下才算讨伐。撑过 100 秒算逃离。第四幕击杀、逃离或阵亡后直接结算。</p>
+</div><details class="sheet"><summary>第三幕头目 · 缎卷典狱</summary><p>新版纸刃连砍三次，每击间隔约 0.92 秒。后两刀各有 0.75 秒地面预警。先离开亮起的刀路，再看下一刀的方向。</p></details></section>
 <section id="lookup-panel"><h2>查图监</h2><div class="sheet">
 <div class="quick"><a href="#relics">48 件遗物</a><a href="#ancients">六位先古 · 72 件遗物</a><a href="#events">35 个事件</a></div>
 <div class="lookup-tools"><label for="lookup">关键字</label><input id="lookup" class="search" type="search" placeholder="试试：半张工单、盔甲、E24">
@@ -146,7 +150,7 @@ She sets the quote fee and spare supplies on the table for you to compare.</p><s
 <p>下方可分首试听。游戏中另由音乐和音效滑杆控制音量，实机影片保留录制当时的混音。</p>
 <div class="sheet"><h3>第四幕连续实机</h3><video controls preload="none" src="tower-media/act4-gameplay.mp4"></video><p>从开闸经休息站、商人、菁英与母薯终战，到「逃离寄生巢」。影片来自第四幕检查点的受控测试，保留原生配乐、武器与招式声。约 02:49 进结算。</p></div>
 <div class="sheet"><h3>〈长廊余烬〉</h3><p>爬塔探索配乐，可单独试听或观看配乐影片。</p><audio controls preload="none" src="tower-media/corridor_embers.ogg"></audio><video controls preload="none" poster="tower-media/corridor-embers.jpg" src="tower-media/corridor-embers.mp4"></video></div>
-<div class="media"><div class="sheet"><h3>〈闸後低语〉暗处巡逻版</h3><video controls preload="none" poster="tower-media/vault-patrol.jpg" src="tower-media/vault-patrol.mp4"></video><p>第四幕探索曲的独立场景影片。</p></div>
+<div class="media"><div class="sheet"><h3>〈闸后低语〉暗处巡逻版</h3><video controls preload="none" poster="tower-media/vault-patrol.jpg" src="tower-media/vault-patrol.mp4"></video><p>第四幕探索曲的独立场景影片。</p></div>
 <div class="sheet"><h3>三首主要场景曲</h3><ul class="tracks">
 <li>前三幕探索 · 山径微光<audio controls preload="none" src="tower-media/explore_acoustic.ogg"></audio></li>
 <li>休息站 · 炉边小曲<audio controls preload="none" src="tower-media/rest_hearth.ogg"></audio></li>
@@ -160,7 +164,7 @@ She sets the quote fee and spare supplies on the table for you to compare.</p><s
 <li>第三幕普通战<audio controls preload="none" src="tower-media/act3_fight.ogg"></audio></li>
 <li>第三幕头目<audio controls preload="none" src="tower-media/act3_boss.ogg"></audio></li>
 <li>第四幕开闸<audio controls preload="none" src="tower-media/gate_intro.ogg"></audio></li>
-<li>第四幕探索 · 闸後低语<audio controls preload="none" src="tower-media/act4_vault.ogg"></audio></li>
+<li>第四幕探索 · 闸后低语<audio controls preload="none" src="tower-media/act4_vault.ogg"></audio></li>
 <li>第四幕菁英<audio controls preload="none" src="tower-media/act4_elite.ogg"></audio></li>
 <li>先古会面<audio controls preload="none" src="tower-media/ancient.ogg"></audio></li>
 <li>一般商店<audio controls preload="none" src="tower-media/shop.ogg"></audio></li>
